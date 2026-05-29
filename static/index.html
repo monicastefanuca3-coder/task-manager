@@ -1,0 +1,2131 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow ✦</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&family=Syne:wght@700;800&display=swap"
+        rel="stylesheet">
+    <style>
+       *,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+}
+
+:root {
+    /* backgrounds */
+    --bg: #fffbf2;
+    --bg2: #fff8e8;
+    --bg3: #fef3d0;
+
+    /* cards */
+    --card: #ffffff;
+    --card2: #fffdf7;
+
+    /* borders */
+    --border: rgba(180, 130, 20, .13);
+    --border2: rgba(180, 130, 20, .22);
+
+    /* text */
+    --text: #2d2106;
+    --text2: #5a4a1a;
+    --text3: #8a7540;
+
+    /* accents */
+    --pink: #e8a000;
+    --pink2: #f5b820;
+
+    --cyan: #2a9d6f;
+    --cyan2: #1f7d58;
+
+    --purple: #d97706;
+
+    --green: #2a8f4a;
+    --red: #c0392b;
+
+    /* flat replacements for gradients */
+    --grad1: #f5b820;
+    --grad2: #2a9d6f;
+    --grad3: #f5b820;
+
+    /* shadows */
+    --shadow: 0 4px 16px rgba(180, 130, 20, .10);
+    --shadow2: 0 2px 8px rgba(180, 130, 20, .07);
+
+    /* radius */
+    --r: 16px;
+    --r2: 12px;
+    --r3: 8px;
+
+    --font: 'Nunito', sans-serif;
+    --font-head: 'Syne', sans-serif;
+
+    --ease: cubic-bezier(.4, 0, .2, 1);
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth
+}
+
+body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden
+}
+
+/* ── BACKGROUND PATTERN (sunny dots instead of gradients) ── */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+        radial-gradient(circle, rgba(245, 184, 32, .18) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ── NAV ── */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 251, 242, .92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1.5px solid var(--border2);
+}
+
+.nav-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 20px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.logo-blob {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--grad1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    border: 2px solid rgba(180, 130, 20, .25);
+    animation: blobWiggle 3s ease-in-out infinite;
+}
+
+@keyframes blobWiggle {
+    0%, 100% { border-radius: 10px }
+    50% { border-radius: 16px 6px 14px 8px }
+}
+
+.logo-text {
+    font-family: var(--font-head);
+    font-size: 1.15rem;
+    color: var(--text);
+    letter-spacing: -.01em
+}
+
+.logo-text span {
+    color: var(--pink);
+}
+
+.nav-center {
+    display: flex;
+    gap: 4px
+}
+
+.nav-btn {
+    background: none;
+    border: none;
+    font-family: var(--font);
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--text3);
+    cursor: pointer;
+    padding: 6px 14px;
+    border-radius: 20px;
+    transition: all .2s var(--ease);
+    position: relative;
+}
+
+.nav-btn:hover {
+    color: var(--text);
+    background: rgba(245, 184, 32, .15);
+}
+
+.nav-btn.active {
+    color: var(--text);
+    background: rgba(245, 184, 32, .18);
+}
+
+.nav-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--pink);
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 10px
+}
+
+.nav-email {
+    font-size: .78rem;
+    color: var(--text3);
+    max-width: 160px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.btn-logout {
+    background: rgba(192, 57, 43, .08);
+    border: 1px solid rgba(192, 57, 43, .22);
+    color: var(--red);
+    font-family: var(--font);
+    font-size: .78rem;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 5px 12px;
+    border-radius: 20px;
+    transition: all .2s var(--ease);
+}
+
+.btn-logout:hover {
+    background: rgba(192, 57, 43, .16);
+    border-color: rgba(192, 57, 43, .4)
+}
+
+/* ── PAGES ── */
+.page {
+    display: none;
+    position: relative;
+    z-index: 1
+}
+
+.page.active {
+    display: block;
+    animation: pageIn .35s var(--ease) both
+}
+
+@keyframes pageIn {
+    from { opacity: 0; transform: translateY(14px) }
+    to { opacity: 1; transform: translateY(0) }
+}
+
+.wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 20px
+}
+
+/* ═══════════════════════════════
+   AUTH PAGE
+═══════════════════════════════ */
+.auth-scene {
+    min-height: calc(100vh - 58px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.auth-box {
+    width: 100%;
+    max-width: 440px;
+    background: var(--card);
+    border: 1.5px solid var(--border2);
+    border-radius: 24px;
+    padding: 44px 40px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--pink);
+    border-radius: 24px 24px 0 0;
+}
+
+.auth-box::after {
+    content: none;
+}
+
+.auth-emoji {
+    font-size: 2.8rem;
+    display: block;
+    text-align: center;
+    margin-bottom: 12px;
+    animation: emojiFloat 2s ease-in-out infinite
+}
+
+@keyframes emojiFloat {
+    0%, 100% { transform: translateY(0) }
+    50% { transform: translateY(-6px) }
+}
+
+.auth-title {
+    font-family: var(--font-head);
+    font-size: 1.7rem;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 6px;
+    letter-spacing: -.02em;
+    color: var(--text);
+}
+
+.auth-sub {
+    font-size: .875rem;
+    color: var(--text2);
+    text-align: center;
+    margin-bottom: 32px
+}
+
+/* form */
+.fg {
+    margin-bottom: 18px;
+    position: relative
+}
+
+.fg label {
+    display: block;
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 6px;
+}
+
+.fg input {
+    width: 100%;
+    padding: 12px 16px;
+    background: var(--bg2);
+    border: 1.5px solid var(--border2);
+    border-radius: var(--r3);
+    font-family: var(--font);
+    font-size: .95rem;
+    color: var(--text);
+    outline: none;
+    transition: all .2s var(--ease);
+}
+
+.fg input:focus {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 3px rgba(245, 184, 32, .18);
+    background: #fff;
+}
+
+.fg input.ok {
+    border-color: var(--cyan) !important
+}
+
+.fg input.err-input {
+    border-color: var(--red) !important;
+    box-shadow: 0 0 0 3px rgba(192, 57, 43, .12) !important
+}
+
+.fg .hint {
+    font-size: .75rem;
+    margin-top: 5px;
+    display: none
+}
+
+.fg .hint.show {
+    display: block
+}
+
+.fg .hint.ok-hint {
+    color: var(--cyan)
+}
+
+.fg .hint.err-hint {
+    color: var(--red)
+}
+
+/* password strength */
+.strength-bar {
+    margin-top: 6px;
+    display: none
+}
+
+.strength-bar.show {
+    display: block
+}
+
+.strength-track {
+    height: 4px;
+    background: var(--bg3);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 4px
+}
+
+.strength-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: all .3s var(--ease)
+}
+
+.strength-text {
+    font-size: .72rem;
+    font-weight: 700
+}
+
+.alert {
+    padding: 12px 14px;
+    border-radius: var(--r3);
+    font-size: .85rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    display: none;
+    border-left: 3px solid;
+}
+
+.alert.show {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    animation: alertPop .25s var(--ease) both
+}
+
+@keyframes alertPop {
+    from { opacity: 0; transform: scale(.97) }
+    to { opacity: 1; transform: scale(1) }
+}
+
+.alert-e {
+    background: rgba(192, 57, 43, .08);
+    border-color: var(--red);
+    color: #9b2b1f
+}
+
+.alert-s {
+    background: rgba(42, 143, 74, .08);
+    border-color: var(--green);
+    color: #1a6634
+}
+
+/* primary button */
+.btn-main {
+    width: 100%;
+    padding: 13px;
+    background: var(--pink);
+    border: 2px solid rgba(180, 130, 20, .3);
+    border-radius: var(--r3);
+    font-family: var(--font);
+    font-size: .95rem;
+    font-weight: 800;
+    color: #2d2106;
+    cursor: pointer;
+    transition: all .2s var(--ease);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-main:hover {
+    transform: translateY(-2px);
+    background: var(--pink2);
+    box-shadow: 0 6px 20px rgba(245, 184, 32, .35);
+}
+
+.btn-main:active {
+    transform: translateY(0)
+}
+
+.btn-main:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none
+}
+
+.auth-switch {
+    text-align: center;
+    margin-top: 22px;
+    font-size: .875rem;
+    color: var(--text3)
+}
+
+.auth-switch a {
+    color: var(--pink);
+    font-weight: 700;
+    text-decoration: none;
+    transition: color .2s
+}
+
+.auth-switch a:hover {
+    color: var(--pink2)
+}
+
+/* pass rules */
+.pass-rules {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--r3);
+    padding: 10px 12px;
+    margin-top: 6px;
+    display: none;
+}
+
+.pass-rules.show {
+    display: block;
+    animation: alertPop .2s var(--ease) both
+}
+
+.rule {
+    font-size: .77rem;
+    color: var(--text3);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 0;
+    transition: color .2s;
+}
+
+.rule.ok {
+    color: var(--green)
+}
+
+.rule-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    flex-shrink: 0;
+    transition: all .2s
+}
+
+/* spinner */
+.spin {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(45, 33, 6, .2);
+    border-top-color: var(--text);
+    border-radius: 50%;
+    display: none;
+    animation: spinRot .55s linear infinite;
+    flex-shrink: 0;
+}
+
+.spin.show {
+    display: block
+}
+
+@keyframes spinRot {
+    to { transform: rotate(360deg) }
+}
+
+/* ═══════════════════════════════
+   TASKS PAGE
+═══════════════════════════════ */
+.tasks-wrap {
+    padding: 36px 0 80px
+}
+
+.tasks-top {
+    margin-bottom: 28px
+}
+
+.tasks-heading {
+    font-family: var(--font-head);
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -.03em;
+    line-height: 1.1;
+    margin-bottom: 6px;
+    color: var(--text);
+}
+
+.tasks-heading .hi {
+    color: var(--pink);
+}
+
+.tasks-sub {
+    font-size: .9rem;
+    color: var(--text3)
+}
+
+/* stats */
+.stats {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 28px;
+    flex-wrap: wrap
+}
+
+.stat {
+    flex: 1;
+    min-width: 100px;
+    background: var(--card);
+    border: 1.5px solid var(--border2);
+    border-radius: var(--r2);
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: all .2s var(--ease);
+    position: relative;
+    overflow: hidden;
+}
+
+.stat::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+}
+
+.stat.s-total::before {
+    background: var(--pink)
+}
+
+.stat.s-active::before {
+    background: var(--cyan2)
+}
+
+.stat.s-done::before {
+    background: var(--green)
+}
+
+.stat:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+.stat-n {
+    font-family: var(--font-head);
+    font-size: 1.8rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--text);
+}
+
+.stat-l {
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-top: 2px
+}
+
+/* add card */
+.add-card {
+    background: var(--card);
+    border: 1.5px solid var(--border2);
+    border-radius: var(--r);
+    padding: 22px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow2);
+    transition: border-color .2s;
+}
+
+.add-card:focus-within {
+    border-color: var(--pink);
+}
+
+.add-label {
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.add-label::before {
+    content: '✦';
+    color: var(--pink);
+    font-size: .6rem
+}
+
+.add-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    align-items: start
+}
+
+.add-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 8px
+}
+
+.add-input {
+    width: 100%;
+    padding: 11px 14px;
+    background: var(--bg2);
+    border: 1.5px solid var(--border);
+    border-radius: var(--r3);
+    font-family: var(--font);
+    font-size: .95rem;
+    color: var(--text);
+    outline: none;
+    transition: all .2s var(--ease);
+}
+
+.add-input:focus {
+    border-color: var(--pink);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(245, 184, 32, .15)
+}
+
+.add-input::placeholder {
+    color: var(--text3)
+}
+
+textarea.add-input {
+    resize: vertical;
+    min-height: 62px
+}
+
+.btn-add {
+    padding: 11px 18px;
+    background: var(--pink);
+    border: 2px solid rgba(180, 130, 20, .3);
+    border-radius: var(--r3);
+    font-family: var(--font);
+    font-size: .875rem;
+    font-weight: 800;
+    color: #2d2106;
+    cursor: pointer;
+    transition: all .2s var(--ease);
+    white-space: nowrap;
+    align-self: flex-start;
+}
+
+.btn-add:hover {
+    transform: translateY(-2px);
+    background: var(--pink2);
+    box-shadow: 0 6px 18px rgba(245, 184, 32, .3);
+}
+
+/* filter */
+.filter-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    gap: 12px;
+    flex-wrap: wrap
+}
+
+.filter-pills {
+    display: flex;
+    background: var(--card);
+    border: 1.5px solid var(--border2);
+    border-radius: 20px;
+    padding: 3px;
+    gap: 2px
+}
+
+.pill {
+    background: none;
+    border: none;
+    padding: 5px 14px;
+    border-radius: 16px;
+    font-family: var(--font);
+    font-size: .8rem;
+    font-weight: 700;
+    color: var(--text3);
+    cursor: pointer;
+    transition: all .2s var(--ease);
+}
+
+.pill.active {
+    background: var(--bg3);
+    color: var(--text);
+}
+
+.pill.active[data-f="all"] {
+    color: var(--pink);
+}
+
+.pill.active[data-f="active"] {
+    color: var(--cyan);
+}
+
+.pill.active[data-f="done"] {
+    color: var(--green);
+}
+
+.search-wrap {
+    position: relative
+}
+
+.search-icon {
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text3);
+    font-size: 13px;
+    pointer-events: none
+}
+
+.search-in {
+    padding: 7px 12px 7px 30px;
+    background: var(--card);
+    border: 1.5px solid var(--border2);
+    border-radius: 20px;
+    font-family: var(--font);
+    font-size: .85rem;
+    color: var(--text);
+    outline: none;
+    transition: all .2s;
+    width: 190px;
+}
+
+.search-in:focus {
+    border-color: var(--pink);
+    width: 220px
+}
+
+.search-in::placeholder {
+    color: var(--text3)
+}
+
+/* task list */
+#lista {
+    display: flex;
+    flex-direction: column;
+    gap: 10px
+}
+
+.tc {
+    background: var(--card);
+    border: 1.5px solid var(--border2);
+    border-radius: var(--r2);
+    padding: 16px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    box-shadow: var(--shadow2);
+    transition: all .2s var(--ease);
+    position: relative;
+    overflow: hidden;
+    animation: tcIn .3s var(--ease) both;
+}
+
+@keyframes tcIn {
+    from { opacity: 0; transform: translateY(8px) scale(.98) }
+    to { opacity: 1; transform: translateY(0) scale(1) }
+}
+
+.tc::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--border);
+    transition: .2s
+}
+
+.tc:hover {
+    border-color: var(--pink);
+    transform: translateX(3px)
+}
+
+.tc.done::before {
+    background: var(--cyan)
+}
+
+.tc.done {
+    opacity: .65
+}
+
+.tc.done:hover {
+    opacity: .85
+}
+
+.check-btn {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 1px;
+    border: 2px solid var(--border2);
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .2s var(--ease);
+    font-size: 11px;
+    color: transparent;
+}
+
+.check-btn:hover:not(.ck-done) {
+    border-color: var(--cyan);
+    background: rgba(42, 157, 111, .1);
+    color: var(--cyan)
+}
+
+.check-btn.ck-done {
+    background: var(--cyan);
+    border-color: transparent;
+    color: #fff;
+}
+
+.tc-body {
+    flex: 1;
+    min-width: 0
+}
+
+.tc-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 3px;
+    flex-wrap: wrap
+}
+
+.tc-title {
+    font-size: .95rem;
+    font-weight: 700;
+    color: var(--text);
+    word-break: break-word
+}
+
+.tc.done .tc-title {
+    text-decoration: line-through;
+    color: var(--text3)
+}
+
+.badge {
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 20px
+}
+
+.badge-done {
+    background: rgba(42, 157, 111, .12);
+    color: var(--cyan2)
+}
+
+.badge-todo {
+    background: var(--bg3);
+    color: var(--text3)
+}
+
+.tc-desc {
+    font-size: .84rem;
+    color: var(--text2);
+    line-height: 1.5;
+    margin-top: 3px
+}
+
+.tc-meta {
+    font-size: .73rem;
+    color: var(--text3);
+    margin-top: 5px;
+    font-weight: 500
+}
+
+.tc-actions {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+    margin-top: -2px
+}
+
+.act-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: var(--r3);
+    border: 1.5px solid transparent;
+    background: transparent;
+    cursor: pointer;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .15s var(--ease);
+    color: var(--text3);
+}
+
+.act-btn:hover {
+    transform: scale(1.15)
+}
+
+.act-btn.finish:hover {
+    background: rgba(42, 157, 111, .12);
+    border-color: rgba(42, 157, 111, .3);
+    color: var(--cyan)
+}
+
+.act-btn.edit:hover {
+    background: rgba(245, 184, 32, .14);
+    border-color: rgba(245, 184, 32, .35);
+    color: var(--pink)
+}
+
+.act-btn.del:hover {
+    background: rgba(192, 57, 43, .1);
+    border-color: rgba(192, 57, 43, .3);
+    color: var(--red)
+}
+
+/* inline edit */
+.edit-form {
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border)
+}
+
+.edit-form.open {
+    display: flex;
+    animation: alertPop .2s var(--ease) both
+}
+
+.edit-actions {
+    display: flex;
+    gap: 8px
+}
+
+.btn-save {
+    padding: 7px 16px;
+    background: var(--pink);
+    border: none;
+    border-radius: var(--r3);
+    font-family: var(--font);
+    font-size: .8rem;
+    font-weight: 800;
+    color: #2d2106;
+    cursor: pointer;
+    transition: all .2s;
+}
+
+.btn-save:hover {
+    background: var(--pink2);
+    transform: translateY(-1px)
+}
+
+.btn-cancel {
+    padding: 7px 14px;
+    background: transparent;
+    border: 1.5px solid var(--border2);
+    border-radius: var(--r3);
+    font-family: var(--font);
+    font-size: .8rem;
+    font-weight: 700;
+    color: var(--text3);
+    cursor: pointer;
+    transition: all .2s;
+}
+
+.btn-cancel:hover {
+    border-color: var(--border2);
+    color: var(--text);
+    background: var(--bg2);
+}
+
+/* empty */
+.empty {
+    text-align: center;
+    padding: 56px 20px;
+    color: var(--text3)
+}
+
+.empty-big {
+    font-size: 3.5rem;
+    margin-bottom: 14px;
+    display: block;
+    animation: emojiFloat 2s ease-in-out infinite
+}
+
+.empty h3 {
+    font-family: var(--font-head);
+    font-size: 1.2rem;
+    color: var(--text2);
+    margin-bottom: 6px
+}
+
+/* ═══════════════════════════════
+   ABOUT PAGE
+═══════════════════════════════ */
+.about-wrap {
+    padding: 52px 0 80px;
+    max-width: 680px;
+    margin: 0 auto
+}
+
+.about-hero {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    margin-bottom: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1.5px solid var(--border2);
+}
+
+.avatar {
+    width: 110px;
+    height: 110px;
+    border-radius: 28px;
+    flex-shrink: 0;
+    background: var(--pink);
+    border: 3px solid rgba(180, 130, 20, .3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-head);
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: #2d2106;
+    animation: blobWiggle 4s ease-in-out infinite;
+}
+
+.about-name {
+    font-family: var(--font-head);
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -.03em;
+    margin-bottom: 6px;
+    color: var(--text);
+}
+
+.about-role {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 20px;
+    background: rgba(245, 184, 32, .15);
+    border: 1px solid rgba(245, 184, 32, .4);
+    font-size: .8rem;
+    font-weight: 800;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: #7a5800;
+    margin-bottom: 14px;
+}
+
+.about-bio {
+    font-size: .95rem;
+    color: var(--text2);
+    line-height: 1.75
+}
+
+.ab-sec {
+    margin-bottom: 36px
+}
+
+.ab-sec-title {
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ab-sec-title::before {
+    content: '';
+    width: 20px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--pink)
+}
+
+.ab-text {
+    font-size: .95rem;
+    color: var(--text2);
+    line-height: 1.8;
+    margin-bottom: 10px
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px
+}
+
+.sk {
+    padding: 6px 14px;
+    background: var(--card);
+    border: 1.5px solid var(--border2);
+    border-radius: 20px;
+    font-size: .83rem;
+    font-weight: 700;
+    color: var(--text2);
+    transition: all .2s;
+    cursor: default;
+}
+
+.sk:hover {
+    border-color: var(--pink);
+    color: #7a5800;
+    background: rgba(245, 184, 32, .1);
+    transform: translateY(-2px)
+}
+
+.proj-card {
+    background: var(--card);
+    border: 1.5px solid var(--border2);
+    border-radius: var(--r2);
+    padding: 22px;
+    position: relative;
+    overflow: hidden;
+}
+
+.proj-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--pink);
+}
+
+.proj-title {
+    font-family: var(--font-head);
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: var(--text);
+}
+
+.proj-desc {
+    font-size: .875rem;
+    color: var(--text2);
+    line-height: 1.65;
+    margin-bottom: 14px
+}
+
+.tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px
+}
+
+.tech {
+    font-size: .75rem;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--bg3);
+    color: #6b4e00;
+    letter-spacing: .02em;
+    border: 1px solid var(--border);
+}
+
+.contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px
+}
+
+.cl {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background: var(--card);
+    border: 1.5px solid var(--border2);
+    border-radius: var(--r2);
+    text-decoration: none;
+    font-size: .875rem;
+    font-weight: 700;
+    color: var(--text2);
+    transition: all .2s var(--ease);
+}
+
+.cl:hover {
+    border-color: var(--pink);
+    color: #7a5800;
+    transform: translateY(-3px);
+    box-shadow: var(--shadow)
+}
+
+/* ═══════════════════════════════
+   MODAL
+═══════════════════════════════ */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(45, 33, 6, .45);
+    backdrop-filter: blur(4px);
+    z-index: 500;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.overlay.open {
+    display: flex;
+    animation: fadeO .2s ease both
+}
+
+@keyframes fadeO {
+    from { opacity: 0 }
+    to { opacity: 1 }
+}
+
+.modal {
+    background: var(--card);
+    border: 1.5px solid var(--border2);
+    border-radius: 20px;
+    padding: 32px;
+    max-width: 380px;
+    width: 90%;
+    box-shadow: var(--shadow);
+    animation: pageIn .25s var(--ease) both;
+}
+
+.modal h3 {
+    font-family: var(--font-head);
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: var(--text);
+}
+
+.modal p {
+    font-size: .875rem;
+    color: var(--text2);
+    margin-bottom: 24px
+}
+
+.modal-btns {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end
+}
+
+.btn-del-confirm {
+    padding: 8px 18px;
+    background: rgba(192, 57, 43, .1);
+    border: 1.5px solid rgba(192, 57, 43, .3);
+    border-radius: var(--r3);
+    font-family: var(--font);
+    font-size: .85rem;
+    font-weight: 800;
+    color: var(--red);
+    cursor: pointer;
+    transition: all .2s;
+}
+
+.btn-del-confirm:hover {
+    background: rgba(192, 57, 43, .18);
+    border-color: var(--red)
+}
+
+/* ═══════════════════════════════
+   TOAST
+═══════════════════════════════ */
+.toasts {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none
+}
+
+.toast {
+    padding: 12px 18px;
+    border-radius: var(--r2);
+    font-size: .875rem;
+    font-weight: 700;
+    box-shadow: var(--shadow);
+    pointer-events: auto;
+    max-width: 300px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: toastIn .3s var(--ease) both;
+}
+
+.toast::before {
+    font-size: 1rem
+}
+
+.toast-ok {
+    background: rgba(42, 143, 74, .1);
+    border: 1.5px solid rgba(42, 143, 74, .3);
+    color: #1a6634
+}
+
+.toast-ok::before {
+    content: '✓'
+}
+
+.toast-err {
+    background: rgba(192, 57, 43, .1);
+    border: 1.5px solid rgba(192, 57, 43, .3);
+    color: #9b2b1f
+}
+
+.toast-err::before {
+    content: '✕'
+}
+
+.toast-def {
+    background: var(--card);
+    border: 1.5px solid var(--border2);
+    color: var(--text2)
+}
+
+.toast-def::before {
+    content: '◎'
+}
+
+.toast.bye {
+    animation: toastOut .3s var(--ease) both
+}
+
+@keyframes toastIn {
+    from { opacity: 0; transform: translateX(20px) }
+    to { opacity: 1; transform: translateX(0) }
+}
+
+@keyframes toastOut {
+    to { opacity: 0; transform: translateX(20px) }
+}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:640px) {
+    .auth-box {
+        padding: 32px 22px
+    }
+
+    .tasks-heading {
+        font-size: 1.7rem
+    }
+
+    .about-hero {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px
+    }
+
+    .avatar {
+        width: 85px;
+        height: 85px;
+        font-size: 1.8rem;
+        border-radius: 20px
+    }
+
+    .about-name {
+        font-size: 1.8rem
+    }
+
+    .add-row {
+        grid-template-columns: 1fr
+    }
+
+    .search-in {
+        width: 100%
+    }
+
+    .filter-row {
+        flex-direction: column;
+        align-items: flex-start
+    }
+
+    .stats {
+        gap: 8px
+    }
+}
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-inner">
+            <div class="logo" onclick="goTo('tasks')">
+                <div class="logo-blob">✦</div>
+                <span class="logo-text">Task<span>Flow</span></span>
+            </div>
+            <div class="nav-center" id="nc-auth" style="display:none">
+                <button class="nav-btn" id="nb-tasks" onclick="goTo('tasks')">Sarcini</button>
+                <button class="nav-btn" id="nb-about" onclick="goTo('about')">Despre mine</button>
+            </div>
+            <div class="nav-center" id="nc-guest">
+                <button class="nav-btn" id="nb-about-g" onclick="goTo('about')">Despre mine</button>
+            </div>
+            <div class="nav-right" id="nav-user" style="display:none">
+                <span class="nav-email" id="nav-email"></span>
+                <button class="btn-logout" onclick="logout()">Ieși ↩</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ══ AUTH PAGE ══ -->
+    <div class="page" id="page-auth">
+        <div class="auth-scene">
+            <div class="auth-box">
+
+                <!-- ÎNREGISTRARE -->
+                <div id="frm-reg">
+                    <span class="auth-emoji">☀️</span>
+                    <h2 class="auth-title">Hai să-ncepi!</h2>
+                    <p class="auth-sub">Creează-ți contul în câteva secunde</p>
+                    <div class="alert alert-e" id="err-reg"></div>
+                    <div class="alert alert-s" id="ok-reg"></div>
+
+                    <div class="fg">
+                        <label>Adresă de email</label>
+                        <input type="email" id="reg-email" placeholder="tu@exemplu.com" autocomplete="email"
+                            oninput="validateEmail(this)">
+                        <span class="hint" id="hint-email"></span>
+                    </div>
+                    <div class="fg">
+                        <label>Parolă</label>
+                        <input type="password" id="reg-pass" placeholder="Minim 8 car., majusculă, cifră, simbol"
+                            autocomplete="new-password" oninput="validatePass(this)" onfocus="showRules()">
+                        <div class="strength-bar" id="sbar">
+                            <div class="strength-track">
+                                <div class="strength-fill" id="sfill"></div>
+                            </div>
+                            <span class="strength-text" id="stext"></span>
+                        </div>
+                        <div class="pass-rules" id="prules">
+                            <div class="rule" id="r-len"><span class="rule-dot"></span>Cel puțin 8 caractere</div>
+                            <div class="rule" id="r-up"><span class="rule-dot"></span>Cel puțin o literă mare (A-Z)
+                            </div>
+                            <div class="rule" id="r-num"><span class="rule-dot"></span>Cel puțin o cifră (0-9)</div>
+                            <div class="rule" id="r-sym"><span class="rule-dot"></span>Cel puțin un simbol (!@#$%…)
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn-main" onclick="register()">
+                        <span>Creează cont</span>
+                        <div class="spin" id="spin-reg"></div>
+                    </button>
+                    <p class="auth-switch">Ai deja cont? <a href="#" onclick="toggleForm();return false">Autentifică-te
+                            →</a></p>
+                </div>
+
+                <!-- AUTENTIFICARE -->
+                <div id="frm-auth" style="display:none">
+                    <span class="auth-emoji">🌤️</span>
+                    <h2 class="auth-title">Bine-ai revenit!</h2>
+                    <p class="auth-sub">Sarcinile tale te așteaptă</p>
+                    <div class="alert alert-e" id="err-auth"></div>
+
+                    <div class="fg">
+                        <label>Email</label>
+                        <input type="email" id="auth-email" placeholder="tu@exemplu.com" autocomplete="email">
+                    </div>
+                    <div class="fg">
+                        <label>Parolă</label>
+                        <input type="password" id="auth-pass" placeholder="Parola ta" autocomplete="current-password">
+                    </div>
+
+                    <button class="btn-main" onclick="login()">
+                        <span>Conectează-te</span>
+                        <div class="spin" id="spin-auth"></div>
+                    </button>
+                    <p class="auth-switch">Nu ai cont? <a href="#" onclick="toggleForm();return false">Înregistrează-te
+                            →</a></p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ══ TASKS PAGE ══ -->
+    <div class="page" id="page-tasks">
+        <div class="wrap tasks-wrap">
+            <div class="tasks-top">
+                <h1 class="tasks-heading">Sarcinile <span class="hi">tale</span> ✦</h1>
+                <p class="tasks-sub" id="tasks-sub">Organizează-ți ziua cu style</p>
+            </div>
+
+            <div class="stats">
+                <div class="stat s-total">
+                    <span class="stat-n" id="s-total">0</span>
+                    <span class="stat-l">Total</span>
+                </div>
+                <div class="stat s-active">
+                    <span class="stat-n" id="s-active">0</span>
+                    <span class="stat-l">Active</span>
+                </div>
+                <div class="stat s-done">
+                    <span class="stat-n" id="s-done">0</span>
+                    <span class="stat-l">Finalizate</span>
+                </div>
+            </div>
+
+            <div class="add-card">
+                <div class="add-label">Sarcină nouă</div>
+                <div class="add-row">
+                    <div class="add-fields">
+                        <input class="add-input" type="text" id="t-titlu" placeholder="Ce ai de făcut azi? ✨">
+                        <textarea class="add-input" id="t-desc" rows="2" placeholder="Detalii (opțional)..."></textarea>
+                    </div>
+                    <button class="btn-add" onclick="addTask()">＋ Adaugă</button>
+                </div>
+            </div>
+
+            <div class="filter-row">
+                <div class="filter-pills">
+                    <button class="pill active" data-f="all" onclick="setFilter('all')">Toate</button>
+                    <button class="pill" data-f="active" onclick="setFilter('active')">Active</button>
+                    <button class="pill" data-f="done" onclick="setFilter('done')">✓ Gata</button>
+                </div>
+                <div class="search-wrap">
+                    <span class="search-icon">⌕</span>
+                    <input class="search-in" type="text" id="search" placeholder="Caută..." oninput="localFilter()">
+                </div>
+            </div>
+
+            <div id="lista"></div>
+        </div>
+    </div>
+
+<!-- ══ ABOUT PAGE ══ -->
+<div class="page" id="page-about">
+    <div class="wrap">
+        <div class="about-wrap">
+
+            <div class="about-hero">
+                <div class="avatar">MȘ</div>
+                <div>
+                    <h1 class="about-name">Monica Ștefănucă</h1>
+                    <span class="about-role">Master · Securitate Cibernetică</span>
+                    <p class="about-bio">
+                        Pasionată de tehnologie, securitate cibernetică și dezvoltare web.
+                        Îmi place să construiesc aplicații utile și să înțeleg cum funcționează
+                        sistemele în profunzime, de la baze de date până la securizarea aplicațiilor.
+                    </p>
+                </div>
+            </div>
+
+            <div class="ab-sec">
+                <div class="ab-sec-title">Despre mine</div>
+
+                <p class="ab-text">
+                    Sunt studentă la programul de Master – Securitate Cibernetică și am absolvit
+                    Facultatea de Calculatoare. Sunt interesată de dezvoltarea aplicațiilor web,
+                    securitatea sistemelor și lucrul cu date și baze de date.
+                </p>
+
+                <p class="ab-text">
+                    În timpul liber îmi plac ieșirile în natură, timpul petrecut cu familia și
+                    prietenii, jocurile de masă și voleiul. Îmi place să îmbin partea tehnică
+                    cu activități relaxante și creative.
+                </p>
+            </div>
+
+            <div class="ab-sec">
+                <div class="ab-sec-title">Tehnologii</div>
+
+                <div class="skills">
+                    <span class="sk">Python 🐍</span>
+                    <span class="sk">FastAPI ⚡</span>
+                    <span class="sk">SQLite 🗄️</span>
+                    <span class="sk">JWT Auth 🔐</span>
+                    <span class="sk">HTML &amp; CSS 🎨</span>
+                    <span class="sk">JavaScript 🚀</span>
+                    <span class="sk">REST APIs 🌐</span>
+                    <span class="sk">SQL 💾</span>
+                    <span class="sk">Baze de date 📊</span>
+                    <span class="sk">Linux 🐧</span>
+                </div>
+            </div>
+
+            <div class="ab-sec">
+                <div class="ab-sec-title">Proiect curent</div>
+
+                <div class="proj-card">
+                    <h3 class="proj-title">TaskFlow — Gestionar de Sarcini</h3>
+
+                    <p class="proj-desc">
+                        Aplicație web pentru gestionarea sarcinilor, realizată cu FastAPI,
+                        autentificare JWT și bază de date SQLite. Interfața este construită
+                        folosind HTML, CSS și JavaScript.
+                    </p>
+
+                    <div class="tech-tags">
+                        <span class="tech">FastAPI</span>
+                        <span class="tech">SQLite</span>
+                        <span class="tech">JWT</span>
+                        <span class="tech">JavaScript</span>
+                        <span class="tech">HTML/CSS</span>
+                        <span class="tech">Python</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ab-sec">
+                <div class="ab-sec-title">Contact</div>
+
+                <div class="contact-links">
+                    <a href="mailto:monica.stefanuca3@student.usv.ro" class="cl">
+                        ✉ monica.stefanuca3@student.usv.ro
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+    <!-- MODAL DELETE -->
+    <div class="overlay" id="overlay">
+        <div class="modal">
+            <h3>Ștergi sarcina? 🗑️</h3>
+            <p>Această acțiune este permanentă și nu poate fi anulată.</p>
+            <div class="modal-btns">
+                <button class="btn-cancel" onclick="closeModal()">Anulează</button>
+                <button class="btn-del-confirm" id="modal-ok" onclick="doDelete()">Da, șterge</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toasts" id="toasts"></div>
+
+    <script>
+        const API = "";
+        let allTasks = [];
+        let currentFilter = 'all';
+        let pendingDeleteId = null;
+
+        // ── ROUTER ──
+        function goTo(page) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            if (page === 'tasks') {
+                if (!getToken()) { goTo('auth'); return; }
+                document.getElementById('page-tasks').classList.add('active');
+                document.getElementById('nb-tasks')?.classList.add('active');
+                loadTasks();
+            } else if (page === 'about') {
+                document.getElementById('page-about').classList.add('active');
+                document.getElementById('nb-about')?.classList.add('active');
+                document.getElementById('nb-about-g')?.classList.add('active');
+            } else {
+                document.getElementById('page-auth').classList.add('active');
+            }
+        }
+
+        // ── TOKEN ──
+        function getToken() { return localStorage.getItem('tf_token'); }
+        function saveToken(t) { localStorage.setItem('tf_token', t); }
+        function logout() {
+            localStorage.removeItem('tf_token');
+            updateNav();
+            goTo('auth');
+            toast('La revedere! 👋', 'def');
+        }
+
+        // ── NAV ──
+        function updateNav() {
+            const t = getToken();
+            document.getElementById('nc-auth').style.display = t ? 'flex' : 'none';
+            document.getElementById('nc-guest').style.display = t ? 'none' : 'flex';
+            document.getElementById('nav-user').style.display = t ? 'flex' : 'none';
+            if (t) {
+                try {
+                    const p = JSON.parse(atob(t.split('.')[1]));
+                    document.getElementById('nav-email').textContent = p.sub;
+                } catch (e) { }
+            }
+        }
+
+        // ── AUTH HELPERS ──
+        function toggleForm() {
+            const r = document.getElementById('frm-reg');
+            const a = document.getElementById('frm-auth');
+            r.style.display = r.style.display === 'none' ? 'block' : 'none';
+            a.style.display = a.style.display === 'none' ? 'block' : 'none';
+        }
+        function showAlert(id, msg, type = 'e') {
+            const el = document.getElementById(id);
+            el.textContent = ''; // clear first
+            if (type === 'e') el.innerHTML = '⚠ ' + msg;
+            else el.innerHTML = '✓ ' + msg;
+            el.className = 'alert ' + (type === 'e' ? 'alert-e' : 'alert-s') + ' show';
+        }
+        function clearAlert(id) { document.getElementById(id).classList.remove('show'); }
+        function setLoading(id, v) { document.getElementById(id).classList.toggle('show', v); }
+
+        // ── EMAIL VALIDATION (client-side) ──
+        const EMAIL_RE = /^[a-zA-Z0-9][a-zA-Z0-9._%+\-]*@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$/;
+        function validateEmail(inp) {
+            const v = inp.value.trim();
+            const hint = document.getElementById('hint-email');
+            if (!v) { inp.className = ''; hint.className = 'hint'; return false; }
+            const ok = EMAIL_RE.test(v) && !v.startsWith('@') && !v.endsWith('.') && !v.endsWith('@');
+            inp.className = ok ? 'ok' : 'err-input';
+            hint.textContent = ok ? '✓ Email valid' : '✗ Format invalid (ex: user@domeniu.com)';
+            hint.className = 'hint show ' + (ok ? 'ok-hint' : 'err-hint');
+            return ok;
+        }
+
+        // ── PASSWORD VALIDATION ──
+        const SYMS = '!@#$%^&*()_+-=[]{}|;:,.<>?/~`\'"\\';
+        function checkPass(v) {
+            return {
+                len: v.length >= 8,
+                up: /[A-Z]/.test(v),
+                num: /[0-9]/.test(v),
+                sym: [...v].some(c => SYMS.includes(c)),
+            };
+        }
+        function showRules() { document.getElementById('prules').classList.add('show'); }
+        function validatePass(inp) {
+            const v = inp.value;
+            const r = checkPass(v);
+            const score = [r.len, r.up, r.num, r.sym].filter(Boolean).length;
+
+            document.getElementById('sbar').classList.add('show');
+            const fill = document.getElementById('sfill');
+            const text = document.getElementById('stext');
+            const pct = score * 25;
+            const colors = ['', '#ff6b6b', '#ff9a3c', '#ffe066', '#69ff97'];
+            const labels = ['', 'Slabă 😬', 'Acceptabilă', 'Bună 👍', 'Puternică 💪'];
+            fill.style.width = pct + '%';
+            fill.style.background = colors[score] || 'transparent';
+            text.style.color = colors[score] || 'transparent';
+            text.textContent = score > 0 ? labels[score] : '';
+
+            const rules = { len: 'r-len', up: 'r-up', num: 'r-num', sym: 'r-sym' };
+            Object.entries(rules).forEach(([k, id]) => {
+                const el = document.getElementById(id);
+                el.classList.toggle('ok', r[k]);
+            });
+            document.getElementById('prules').classList.add('show');
+            return score === 4;
+        }
+
+        // ── REGISTER ──
+        async function register() {
+            clearAlert('err-reg'); clearAlert('ok-reg');
+            const email = document.getElementById('reg-email').value.trim();
+            const pass = document.getElementById('reg-pass').value;
+
+            // Client-side pre-validation
+            if (!email) { showAlert('err-reg', 'Introduceți adresa de email.'); return; }
+            if (!EMAIL_RE.test(email)) { showAlert('err-reg', 'Adresa de email nu este validă (ex: user@domeniu.com).'); return; }
+            if (!pass) { showAlert('err-reg', 'Introduceți o parolă.'); return; }
+            const pr = checkPass(pass);
+            if (!pr.len || !pr.up || !pr.num || !pr.sym) {
+                const missing = [];
+                if (!pr.len) missing.push('cel puțin 8 caractere');
+                if (!pr.up) missing.push('o literă mare');
+                if (!pr.num) missing.push('o cifră');
+                if (!pr.sym) missing.push('un simbol');
+                showAlert('err-reg', 'Parola trebuie să conțină: ' + missing.join(', ') + '.'); return;
+            }
+
+            setLoading('spin-reg', true);
+            try {
+                const r = await fetch(`${API}/inregistrare`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, parola: pass })
+                });
+                if (!r.ok) {
+                    const e = await r.json();
+                    // Extract clean message from Pydantic or HTTP errors
+                    let msg = 'Eroare la înregistrare.';
+                    if (e.detail) {
+                        if (typeof e.detail === 'string') msg = e.detail;
+                        else if (Array.isArray(e.detail)) msg = e.detail.map(d => d.msg).join(' ');
+                    }
+                    showAlert('err-reg', msg); return;
+                }
+                showAlert('ok-reg', 'Cont creat cu succes! Te poți autentifica acum.', 's');
+                setTimeout(toggleForm, 1600);
+            } catch {
+                showAlert('err-reg', 'Serverul nu răspunde. Verificați că uvicorn rulează pe portul 8000.');
+            } finally {
+                setLoading('spin-reg', false);
+            }
+        }
+
+        // ── LOGIN ──
+        async function login() {
+            clearAlert('err-auth');
+            const email = document.getElementById('auth-email').value.trim();
+            const pass = document.getElementById('auth-pass').value;
+            if (!email || !pass) { showAlert('err-auth', 'Completați ambele câmpuri.'); return; }
+            setLoading('spin-auth', true);
+            try {
+                const form = new URLSearchParams();
+                form.append('username', email);
+                form.append('password', pass);
+                const r = await fetch(`${API}/autentificare`, { method: 'POST', body: form });
+                if (!r.ok) { showAlert('err-auth', 'Email sau parolă incorecte.'); return; }
+                const d = await r.json();
+                saveToken(d.access_token);
+                updateNav();
+                goTo('tasks');
+                toast('Bun venit înapoi! 🎉', 'ok');
+            } catch {
+                showAlert('err-auth', 'Serverul nu răspunde.');
+            } finally {
+                setLoading('spin-auth', false);
+            }
+        }
+
+        // ── TASKS ──
+        async function loadTasks() {
+            const t = getToken();
+            const url = currentFilter === 'active' ? `${API}/sarcini?doar_nefinalizate=true` : `${API}/sarcini`;
+            try {
+                const r = await fetch(url, { headers: { Authorization: `Bearer ${t}` } });
+                if (r.status === 401) { logout(); return; }
+                allTasks = await r.json();
+                renderTasks(currentFilter === 'done' ? allTasks.filter(s => s.finalizata) : allTasks);
+                updateStats(allTasks);
+            } catch {
+                document.getElementById('lista').innerHTML = `<div class="empty"><span class="empty-big">😴</span><h3>Serverul doarme</h3><p>Pornește uvicorn și reîncarcă pagina.</p></div>`;
+            }
+        }
+
+        function setFilter(f) {
+            currentFilter = f;
+            document.querySelectorAll('.pill').forEach(p => p.classList.toggle('active', p.dataset.f === f));
+            loadTasks();
+        }
+
+        function localFilter() {
+            const q = document.getElementById('search').value.toLowerCase();
+            const src = currentFilter === 'done' ? allTasks.filter(s => s.finalizata)
+                : currentFilter === 'active' ? allTasks.filter(s => !s.finalizata)
+                    : allTasks;
+            renderTasks(src.filter(s => s.titlu.toLowerCase().includes(q) || (s.descriere || '').toLowerCase().includes(q)));
+        }
+
+        function updateStats(tasks) {
+            const done = tasks.filter(s => s.finalizata).length;
+            document.getElementById('s-total').textContent = tasks.length;
+            document.getElementById('s-active').textContent = tasks.length - done;
+            document.getElementById('s-done').textContent = done;
+        }
+
+        function renderTasks(list) {
+            const c = document.getElementById('lista');
+            if (!list.length) {
+                const msgs = { all: 'Nicio sarcină adăugată. Adaugă una mai sus!', active: 'Nicio sarcină activă — ești grozav! 🎉', done: 'Nicio sarcină finalizată încă.' };
+                c.innerHTML = `<div class="empty"><span class="empty-big">${currentFilter === 'done' ? '🏆' : currentFilter === 'active' ? '🎯' : '📋'}</span><h3>Lista e goală</h3><p>${msgs[currentFilter] || ''}</p></div>`;
+                return;
+            }
+            c.innerHTML = list.map((s, i) => {
+                const dt = s.data_crearii ? new Date(s.data_crearii).toLocaleDateString('ro-RO', { day: 'numeric', month: 'short' }) : '';
+                return `<div class="tc${s.finalizata ? ' done' : ''}" id="tc-${s.id}" style="animation-delay:${i * 40}ms">
+      <button class="check-btn${s.finalizata ? ' ck-done' : ''}"
+        onclick="${s.finalizata ? '' : 'finishTask(' + s.id + ')'}"
+        title="${s.finalizata ? 'Finalizată' : 'Marchează ca gata'}">✓</button>
+      <div class="tc-body">
+        <div class="tc-top">
+          <span class="tc-title" id="tit-${s.id}">${esc(s.titlu)}</span>
+          <span class="badge ${s.finalizata ? 'badge-done' : 'badge-todo'}">${s.finalizata ? '✓ Gata' : 'Active'}</span>
+        </div>
+        ${s.descriere ? `<div class="tc-desc" id="dsc-${s.id}">${esc(s.descriere)}</div>` : '<div class="tc-desc" id="dsc-${s.id}" style="display:none"></div>'}
+        ${dt ? `<div class="tc-meta">📅 ${dt}</div>` : ''}
+        <div class="edit-form" id="ef-${s.id}">
+          <input class="add-input" id="et-${s.id}" value="${esc(s.titlu)}" placeholder="Titlu">
+          <textarea class="add-input" id="ed-${s.id}" rows="2" placeholder="Descriere">${esc(s.descriere || '')}</textarea>
+          <div class="edit-actions">
+            <button class="btn-cancel" onclick="cancelEdit(${s.id})">Anulează</button>
+            <button class="btn-save" onclick="saveEdit(${s.id})">💾 Salvează</button>
+          </div>
+        </div>
+      </div>
+      <div class="tc-actions">
+<button class="act-btn finish"
+  onclick="finishTask(${s.id})"
+  title="${s.finalizata ? 'Marchează ca nefinalizată' : 'Finalizează'}">
+  ${s.finalizata ? '↩' : '✓'}
+</button>        <button class="act-btn edit" onclick="toggleEdit(${s.id})" title="Editează">✎</button>
+        <button class="act-btn del" onclick="confirmDelete(${s.id})" title="Șterge">✕</button>
+      </div>
+    </div>`;
+            }).join('');
+        }
+
+        async function addTask() {
+            const titlu = document.getElementById('t-titlu').value.trim();
+            if (!titlu) { toast('Completează titlul! ✏️', 'err'); return; }
+            const t = getToken();
+            try {
+                const r = await fetch(`${API}/sarcini`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${t}` },
+                    body: JSON.stringify({ titlu, descriere: document.getElementById('t-desc').value.trim() || null })
+                });
+                if (r.ok) {
+                    document.getElementById('t-titlu').value = '';
+                    document.getElementById('t-desc').value = '';
+                    await loadTasks();
+                    toast('Sarcină adăugată! ✦', 'ok');
+                } else { toast('Eroare la adăugare.', 'err'); }
+            } catch { toast('Serverul nu răspunde.', 'err'); }
+        }
+
+        function toggleEdit(id) {
+            document.getElementById(`ef-${id}`).classList.toggle('open');
+        }
+        function cancelEdit(id) { document.getElementById(`ef-${id}`).classList.remove('open'); }
+
+        async function saveEdit(id) {
+            const titlu = document.getElementById(`et-${id}`).value.trim();
+            if (!titlu) { toast('Titlul nu poate fi gol.', 'err'); return; }
+            const t = getToken();
+            try {
+                const r = await fetch(`${API}/sarcini/${id}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${t}` },
+                    body: JSON.stringify({ titlu, descriere: document.getElementById(`ed-${id}`).value.trim() || null })
+                });
+                if (r.ok) { await loadTasks(); toast('Salvat! ✓', 'ok'); }
+                else toast('Eroare la salvare.', 'err');
+            } catch { toast('Serverul nu răspunde.', 'err'); }
+        }
+
+        async function finishTask(id) {
+            const t = getToken();
+            try {
+                const r = await fetch(`${API}/sarcini/${id}/finalizeaza`, {
+                    method: 'PATCH', headers: { Authorization: `Bearer ${t}` }
+                });
+                if (r.ok) { await loadTasks(); toast('Sarcină actualizată 🎉', 'ok'); }
+            } catch { toast('Serverul nu răspunde.', 'err'); }
+        }
+
+        function confirmDelete(id) {
+            pendingDeleteId = id;
+            document.getElementById('overlay').classList.add('open');
+        }
+        function closeModal() {
+            document.getElementById('overlay').classList.remove('open');
+            pendingDeleteId = null;
+        }
+       async function doDelete() {
+    if (!pendingDeleteId) return;
+
+    const id = pendingDeleteId;
+
+    closeModal();
+
+    const t = getToken();
+
+    try {
+        const r = await fetch(`${API}/sarcini/${id}`, {
+            method: 'DELETE',
+            headers: { Authorization: `Bearer ${t}` }
+        });
+
+        if (r.ok) {
+            await loadTasks();
+            toast('Sarcină ștearsă.', 'def');
+        }
+
+    } catch {
+        toast('Serverul nu răspunde.', 'err');
+    }
+}
+
+        // ── UTILS ──
+        function esc(s) {
+            const d = document.createElement('div');
+            d.textContent = String(s);
+            return d.innerHTML;
+        }
+
+        function toast(msg, type = 'def') {
+            const c = document.getElementById('toasts');
+            const t = document.createElement('div');
+            t.className = `toast toast-${type === 'ok' ? 'ok' : type === 'err' ? 'err' : 'def'}`;
+            t.textContent = msg;
+            c.appendChild(t);
+            setTimeout(() => {
+                t.classList.add('bye');
+                setTimeout(() => t.remove(), 300);
+            }, 3200);
+        }
+
+        // ── KEYBOARD ──
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') closeModal();
+            if (e.key === 'Enter') {
+                if (document.getElementById('page-tasks').classList.contains('active') &&
+                    (document.activeElement.id === 't-titlu')) addTask();
+                if (document.getElementById('page-auth').classList.contains('active')) {
+                    if (document.getElementById('frm-auth').style.display !== 'none') login();
+                    else register();
+                }
+            }
+        });
+
+        // ── INIT ──
+        document.addEventListener('DOMContentLoaded', () => {
+            updateNav();
+            getToken() ? goTo('tasks') : goTo('auth');
+        });
+    </script>
+</body>
+
+</html>
